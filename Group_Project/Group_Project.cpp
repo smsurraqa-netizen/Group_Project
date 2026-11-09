@@ -78,22 +78,56 @@ public:
 		return visitorHeight;
 	}
 };
+
+class ThemePark
+{
+private:
+	// Private members for ThemePark
+	int choice; 
+public:
+	ThemePark() {
+		choice = 0;
+	}
+	
+	// this function displays the main menu of the Theme Park Management System
+	void displayMenu() {
+		cout << "===================================" << endl;
+		cout << " ADVENTUREWORLD MANAGEMENT SYSTEM " << endl;
+		cout << "===================================" << endl;
+		cout << "1. Register New Visitor" << endl;
+		cout << "2. Display Registered Visitors" << endl;
+		cout << "3. View Theme Park Attractions" << endl;
+		cout << "4. Check Visitor Ride Eligibility" << endl;
+		cout << "5. Add Visitor to Ride Queue" << endl;
+		cout << "6. Process a Ride Cycle" << endl;
+		cout << "7. Update Weather Conditions" << endl;
+		cout << "8. Report or Resolve Equipment Malfunction" << endl;
+		cout << "9. Display Queue Information" << endl;
+		cout << "10. Generate Park Activity Report" << endl;
+		cout << "11. Exit" << endl;
+		cout << "===================================" << endl;
+
+		cout << "Enter your choice (1-11): ";
+
+		do {
+			choice = stoi(getValidNumberInput());
+			if (choice < 1 || choice > 11) {
+				cout << "Error. Please enter a number between 1 and 11: ";
+			}
+		} while (choice < 1 || choice > 11);
+
+		system("cls");
+		cout << "You Selected Option: " << choice << endl;
+		system("pause");
+
+	}
+	void handleChoice(int choice);
+};
+
+
 int main()
 {
-	int a;
-	float b;
-	double c;
-	string name;
-	name = getValidStringInput();
-	cout << "This is string: " << name << endl;
-
-	a = stoi(getValidNumberInput());
-	cout << "This is number: " << a << endl;
-
-	b = stof(getValidNumberInput());
-	cout << "This is float: " << b << endl;
-
-	c = stod(getValidNumberInput());
-	cout << "This is double: " << c << endl;
+	ThemePark park;
+	park.displayMenu();
 	return 0;
 }
