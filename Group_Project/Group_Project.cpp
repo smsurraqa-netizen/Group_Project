@@ -31,7 +31,7 @@ string getValidStringInput() {
 	char ch;
 	while (true) {
 		ch = _getch();
-		if (ch == '\r') { // Enter key
+		if (ch == '\r' && !input.empty()) { // Enter key
 			cout << endl;
 			break;
 		}
@@ -56,7 +56,7 @@ string getValidNumberInput() {
 	char ch;
 	while (true) {
 		ch = _getch();
-		if (ch == '\r') { // Enter key
+		if (ch == '\r' && !input.empty()) { // Enter key
 			cout << endl;
 			break;
 		}
