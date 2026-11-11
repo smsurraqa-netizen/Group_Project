@@ -3,6 +3,29 @@
 #include<conio.h>
 using namespace std;
 
+const int MAX_VISITORS = 30;
+const int MAX_QUEUE_SIZE = 30;
+const int MAX_RIDES = 6;
+
+enum Weather {
+	CLEAR = 1,
+	RAIN = 2,
+	THUNDERSTORM = 3
+};
+
+string weatherName(Weather weather) {
+	switch(weather) {
+		case CLEAR:
+			return "Clear";
+		case RAIN:
+			return "Rain";
+		case THUNDERSTORM:
+			return "Thunderstorm";
+		default:
+			return "Unknown";
+	}
+}
+
 string getValidStringInput() {
 	string input;
 	char ch;
@@ -26,6 +49,8 @@ string getValidStringInput() {
 	return input;
 }
 
+
+// Function to get valid number input from the user
 string getValidNumberInput() {
 	string input;
 	char ch;
@@ -55,13 +80,47 @@ private:
 	double visitorHeight;
 	string visitorName, visitorTicketType;
 public:
-	Visitor(int id, int age, double height, string name, string ticketType);
-	bool isValid() const;
-	string determineTicketType() const;
-	void displayInfo() const;
-	void setId(int id);
-	void setAge(int age);
-	void setHeight(double height);
+	Visitor() {
+		visitorID = 0;
+		visitorAge = 0;
+		visitorHeight = 0.0;
+		visitorName = "";
+		visitorTicketType = "";
+	}
+	Visitor(int id, int age, double height, string name) {
+		visitorID = id;
+		visitorAge = age;
+		visitorHeight = height;
+		visitorName = name;
+		visitorTicketType = determineTicketType();
+	}
+	bool isValid() const {
+		return !visitorName.empty() && visitorAge >= 0 && visitorAge <= 120 && visitorHeight > 0 && visitorHeight <= 250;
+	}
+	string determineTicketType() const {
+		if (visitorAge < 13) 
+			return "Child";
+		if (visitorAge < 18)
+			return "Teen";
+		return "Adult";
+	}
+	void displayInfo() const {
+		cout << "Visitor ID:  " << visitorID << endl;
+		cout << "Name:        " << visitorName << endl;
+		cout << "Age:         " << visitorAge << endl;
+		cout << "Height:      " << visitorHeight << endl;
+		cout << "Ticket Type: " << visitorTicketType << endl;
+	}
+	void setId(int id) {
+		visitorID = id;
+	}
+	void setAge(int age) {
+		visitorAge = age;
+		visitorTicketType = determineTicketType();
+	}
+	void setHeight(double height) {
+		visitorHeight = height;
+	}
 	void setName(string name) {
 		visitorName = name;
 	}
@@ -77,16 +136,85 @@ public:
 	double getHeight() const {
 		return visitorHeight;
 	}
+	string getTicketType() const {
+		return visitorTicketType;
+	}
 };
 
-class ThemePark
-{
+
+// Class to manage the theme park system
+class ThemePark {
 private:
 	// Private members for ThemePark
-	int choice; 
+	int choice;
+	Visitor visitors[MAX_VISITORS];
+	int visitorCount = 0;
+	int nextVisitorID = 1;
 public:
 	ThemePark() {
 		choice = 0;
+	}
+
+	void registerVisitor() {
+		if (visitorCount >= MAX_VISITORS) {
+			cout << "Maximum visitor limit reached. Cannot registor more visitors." << endl;
+			return;
+		}
+
+		string name;
+		int age;
+		double height;
+
+		cout << "Enter visitor information" << endl << endl;
+		cout << "Enter full name: ";
+		name = getValidStringInput();
+		cout << "Enter age: ";
+		age = stoi(getValidNumberInput());
+		cout << "Enter height: ";
+		height = stod(getValidNumberInput());
+
+		Visitor newVisitor(visitorCount + 1, age, height, name);
+
+		if (!newVisitor.isValid()) {
+			cout << "Invalid visitor information. Registration failed." << endl;
+			return;
+		}
+
+		visitors[visitorCount++] = newVisitor;
+
+		cout << "Visitor registered successfully." << endl;
+		cout << "Assigned Visitor ID: " << newVisitor.getId() << endl;
+	}
+
+	void displayRegistoredVisitors() {
+		int count = 0;
+		while (count < visitorCount) {
+			cout << "===================================" << endl;
+			visitors[count++].displayInfo();
+			cout << "===================================" << endl;
+			cout << endl;
+		}
+		system("pause");
+		system("cls");
+	}
+
+	void updateWeatherConditions() {
+		int weatherChoice;
+		cout << "Select Weather Condition:" << endl;
+		cout << "1. Clear" << endl;
+		cout << "2. Rain" << endl;
+		cout << "3. Thunderstorm" << endl;
+		cout << "Enter your choice (1-3): ";
+		do {
+			weatherChoice = stoi(getValidNumberInput());
+			if (weatherChoice < 1 || weatherChoice > 3) {
+				cout << "Error. Please enter a number between 1 and 3: ";
+			}
+		} while (weatherChoice < 1 || weatherChoice > 3);
+		Weather currentWeather = static_cast<Weather>(weatherChoice);
+		cout << "Weather condition updated to: " << weatherName(currentWeather) << endl;
+		system("pause");
+		system("cls");
 	}
 	
 	// this function displays the main menu of the Theme Park Management System
@@ -94,15 +222,15 @@ public:
 		cout << "===================================" << endl;
 		cout << " ADVENTUREWORLD MANAGEMENT SYSTEM " << endl;
 		cout << "===================================" << endl;
-		cout << "1. Register New Visitor" << endl;
-		cout << "2. Display Registered Visitors" << endl;
-		cout << "3. View Theme Park Attractions" << endl;
-		cout << "4. Check Visitor Ride Eligibility" << endl;
-		cout << "5. Add Visitor to Ride Queue" << endl;
-		cout << "6. Process a Ride Cycle" << endl;
-		cout << "7. Update Weather Conditions" << endl;
-		cout << "8. Report or Resolve Equipment Malfunction" << endl;
-		cout << "9. Display Queue Information" << endl;
+		cout << "1.  Register New Visitor" << endl;
+		cout << "2.  Display Registered Visitors" << endl;
+		cout << "3.  View Theme Park Attractions" << endl;
+		cout << "4.  Check Visitor Ride Eligibility" << endl;
+		cout << "5.  Add Visitor to Ride Queue" << endl;
+		cout << "6.  Process a Ride Cycle" << endl;
+		cout << "7.  Update Weather Conditions" << endl;
+		cout << "8.  Report or Resolve Equipment Malfunction" << endl;
+		cout << "9.  Display Queue Information" << endl;
 		cout << "10. Generate Park Activity Report" << endl;
 		cout << "11. Exit" << endl;
 		cout << "===================================" << endl;
@@ -117,17 +245,61 @@ public:
 		} while (choice < 1 || choice > 11);
 
 		system("cls");
-		cout << "You Selected Option: " << choice << endl;
-		system("pause");
 
 	}
-	void handleChoice(int choice);
+
+	void run() {
+		while (true) {
+			displayMenu();
+			switch (choice) {
+			case 1:
+				registerVisitor(); // create this function in the visitor class
+				break;
+			case 2:
+				displayRegistoredVisitors(); // Display Registered Visitors
+				break;
+			case 3:
+				// View Theme Park Attractions
+				break;
+			case 4:
+				// Check Visitor Ride Eligibility
+				break;
+			case 5:
+				// Add Visitor to Ride Queue
+				break;
+			case 6:
+				// Process a Ride Cycle
+				break;
+			case 7:
+				updateWeatherConditions(); // Update Weather Conditions
+				break;
+			case 8:
+				// Report or Resolve Equipment Malfunction
+				break;
+			case 9:
+				// Display Queue Information
+				break;
+			case 10:
+				// Generate Park Activity Report
+				break;
+			case 11:
+				cout << "Exiting the system. Goodbye!" << endl;
+				return; // Exit the loop and terminate the program
+			default:
+				cout << "Invalid choice. Please try again." << endl;
+			}
+		}
+
+		
+	}
+
+	
 };
 
-
+// Main function to run the Theme Park Management System
 int main()
 {
 	ThemePark park;
-	park.displayMenu();
+	park.run();
 	return 0;
 }
