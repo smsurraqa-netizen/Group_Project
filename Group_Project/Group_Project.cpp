@@ -49,9 +49,7 @@ string getValidStringInput() {
 	return input;
 }
 
-
-// Function to get valid number input from the user
-string getValidNumberInput() {
+int getInterger() {
 	string input;
 	char ch;
 	while (true) {
@@ -66,12 +64,35 @@ string getValidNumberInput() {
 				cout << "\b \b"; // Move cursor back, print space, move cursor back again
 			}
 		}
-		else if (isdigit(ch) || ch == '.') { // Numeric character or decimal point
+		else if (isdigit(ch)) { // Numeric character
 			input += ch;
 			cout << ch; // Echo the character to the console
 		}
 	}
-	return input;
+	return stoi(input);
+}
+
+double getDouble() {
+	string input;
+	char ch;
+	while (true) {
+		ch = _getch();
+		if (ch == '\r' && !input.empty()) { // Enter key
+			cout << endl;
+			break;
+		}
+		else if (ch == '\b') { // Backspace key
+			if (!input.empty()) {
+				input.pop_back();
+				cout << "\b \b"; // Move cursor back, print space, move cursor back again
+			}
+		}
+		else if (isdigit(ch) || ch == '.' && input.find('.') == string::npos) { // Numeric character or decimal point
+			input += ch;
+			cout << ch; // Echo the character to the console
+		}
+	}
+	return stod(input);
 }
 
 class Visitor {
@@ -141,6 +162,22 @@ public:
 	}
 };
 
+class Ride {
+protected:
+	// 
+	string rideID;
+	string rideName;
+	double minHeight;
+	int minAge;
+	int capacity;
+	int cycleDuration;
+	int waitingCount;
+	bool isOpen;
+	bool equipmentMalfunction;
+	int completedAdmissions;
+	int queue[30];
+public:
+};
 
 // Class to manage the theme park system
 class ThemePark {
@@ -169,11 +206,11 @@ public:
 		cout << "Enter full name: ";
 		name = getValidStringInput();
 		cout << "Enter age: ";
-		age = stoi(getValidNumberInput());
+		age = getInterger();
 		cout << "Enter height: ";
-		height = stod(getValidNumberInput());
+		height = getDouble();
 
-		Visitor newVisitor(visitorCount + 1, age, height, name);
+		Visitor newVisitor(nextVisitorID, age, height, name);
 
 		if (!newVisitor.isValid()) {
 			cout << "Invalid visitor information. Registration failed." << endl;
@@ -184,9 +221,10 @@ public:
 
 		cout << "Visitor registered successfully." << endl;
 		cout << "Assigned Visitor ID: " << newVisitor.getId() << endl;
+		nextVisitorID++;
 	}
 
-	void displayRegistoredVisitors() {
+	void displayRegisteredVisitors () {
 		int count = 0;
 		while (count < visitorCount) {
 			cout << "===================================" << endl;
@@ -206,7 +244,7 @@ public:
 		cout << "3. Thunderstorm" << endl;
 		cout << "Enter your choice (1-3): ";
 		do {
-			weatherChoice = stoi(getValidNumberInput());
+			weatherChoice = getInterger();
 			if (weatherChoice < 1 || weatherChoice > 3) {
 				cout << "Error. Please enter a number between 1 and 3: ";
 			}
@@ -219,9 +257,9 @@ public:
 	
 	// this function displays the main menu of the Theme Park Management System
 	void displayMenu() {
-		cout << "===================================" << endl;
+		cout << "===========================================" << endl;
 		cout << " ADVENTUREWORLD MANAGEMENT SYSTEM " << endl;
-		cout << "===================================" << endl;
+		cout << "===========================================" << endl;
 		cout << "1.  Register New Visitor" << endl;
 		cout << "2.  Display Registered Visitors" << endl;
 		cout << "3.  View Theme Park Attractions" << endl;
@@ -233,12 +271,12 @@ public:
 		cout << "9.  Display Queue Information" << endl;
 		cout << "10. Generate Park Activity Report" << endl;
 		cout << "11. Exit" << endl;
-		cout << "===================================" << endl;
+		cout << "===========================================" << endl;
 
 		cout << "Enter your choice (1-11): ";
 
 		do {
-			choice = stoi(getValidNumberInput());
+			choice = getInterger();
 			if (choice < 1 || choice > 11) {
 				cout << "Error. Please enter a number between 1 and 11: ";
 			}
@@ -256,7 +294,7 @@ public:
 				registerVisitor(); // create this function in the visitor class
 				break;
 			case 2:
-				displayRegistoredVisitors(); // Display Registered Visitors
+				displayRegisteredVisitors(); // Display Registered Visitors
 				break;
 			case 3:
 				// View Theme Park Attractions
