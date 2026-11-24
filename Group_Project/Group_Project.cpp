@@ -302,6 +302,78 @@ public:
 	
 };
 
+class ThrillRide : public Ride {
+public:
+	ThrillRide() : Ride() {
+
+	}
+
+	ThrillRide(string id, string name, double height, int age, int cap, int duration)
+		: Ride(id, name, height, age, cap, duration) {
+
+	}
+
+	void displaySafetyMessage() const {
+		cout << "Thrill Ride Safety:" << endl;
+		cout << "\t1. Make sure your safety restraints are secured." << endl;
+		cout << "\t2. Follow all ride operation instrustions. " << endl;
+	}
+
+	bool mustCloseForWeather(Weather weather) const {
+		return weather == THUNDERSTORM;
+	}
+};
+
+class WaterRide : public Ride {
+public:
+	WaterRide() : Ride() {
+
+	}
+
+
+	WaterRide(string id, string name, double height, int age, int cap, int duration)
+		: Ride(id, name, height, age, cap, duration) {
+
+	}
+
+	void displaySafetyMesage() const {
+		cout << "Water Ride Safety:" << endl;
+		cout << "\t1. Remain seated during the ride." << endl;
+		cout << "\t2. Follow all ride operation instrustions. " << endl;
+	}
+
+	bool mustCloseForWeather(Weather weather) const {
+		return weather == THUNDERSTORM;
+	}
+};
+
+class FamilyRide : public Ride {
+public:
+	FamilyRide() : Ride() {
+
+	}
+
+
+	FamilyRide(string id, string name, int cap, int duration)
+		: Ride(id, name, 0.0, 0, cap, duration) {
+
+	}
+
+	void displaySafetyMesage() const {
+		cout << "Family Ride Safety:" << endl;
+		cout << "\t1. Enjoy your ride and remain seated." << endl;
+		cout << "\t2. Follow all ride operation instrustions. " << endl;
+	}
+
+	bool checkFamilyEligibility(int age, double height) const {
+		return age >= 0 && abort > 0;
+	}
+		 
+	bool mustCloseForWeather(Weather weather) const {
+		return weather == THUNDERSTORM;
+	}
+};
+
 // Class to manage the theme park system
 class ThemePark {
 private:
