@@ -164,7 +164,7 @@ public:
 
 class Ride {
 protected:
-	// 
+
 	string rideID;
 	string rideName;
 	double minHeight;
@@ -175,8 +175,131 @@ protected:
 	bool isOpen;
 	bool equipmentMalfunction;
 	int completedAdmissions;
-	int queue[30];
+	int queue[MAX_QUEUE_SIZE];
 public:
+	Ride() {
+		rideID = "";
+		rideName = "";
+		minHeight = 0;
+		minAge = 0;
+		capacity = 0;
+		cycleDuration = 0;
+		waitingCount = 0;
+		isOpen = true;
+		equipmentMalfunction = false;
+		completedAdmissions = 0;
+		for (int i = 0; i < MAX_QUEUE_SIZE; i++)
+		{
+			queue[i] = 0;
+		}
+	}
+
+	Ride(string id, string name, double height, int age, int cap, int duration) {
+		rideID = id;
+		rideName = name;
+		minHeight = height;
+		minAge = age;
+		capacity = cap;
+		cycleDuration = duration;
+		waitingCount = 0;
+		isOpen = true;
+		equipmentMalfunction = false;
+		completedAdmissions = 0;
+		for (int i = 0; i < MAX_QUEUE_SIZE; i++)
+		{
+			queue[i] = 0;
+		}
+
+	}
+
+	// Getter Functions
+	string getRideID() const {
+		return rideID;
+	}
+
+	string getRideName() const {
+		return rideName;
+	}
+
+	double getMinHeight() const {
+		return minHeight;
+	}
+
+	int getMinAge() const {
+		return minAge;
+	}
+
+	int getCapacity() const {
+		return capacity;
+	}
+
+	int getCycleDuration() const {
+		return cycleDuration;
+	}
+
+	int getWaitingCount() const {
+		return waitingCount;
+	}
+
+	int getCompletedAdmissions() const {
+		return completedAdmissions;
+	}
+
+	bool getOperatingStatus() const {
+		return isOpen;
+	}
+
+	bool getEquipmentMalfunction() const {
+		return equipmentMalfunction;
+	}
+
+	// Display Ride Information
+	void displayRideInfo() const {
+		cout << "Ride ID              : " << rideID << endl;
+		cout << "Ride Name            : " << rideName << endl;
+		cout << "Minimum Age          : " << minAge << endl;
+		cout << "Minimum Height       : " << minHeight << endl;
+		cout << "Capacity             : " << capacity << endl;
+		cout << "Cycle Duration       : " << cycleDuration << endl;
+		cout << "Waiting Visitors     : " << waitingCount << endl;
+		cout << "Completed Admissions : " << completedAdmissions << endl;
+		if (isOpen) {
+			cout << "Status               : OPEN" << endl;
+		}
+		else {
+			cout << "Status               : CLOSED" << endl;
+		}
+	}
+
+	bool isRideOpen() const {
+		return isOpen;
+	}
+
+	bool checkEligibility(int age, double height) const {
+		return age >= minAge && height >= minHeight;
+	}
+
+	void updateWaitingCount(int count) {
+		if (count >= 0 && count <= MAX_QUEUE_SIZE) {
+			waitingCount = count;
+		}
+	}
+
+	void updateOperatingStatus(bool status) {
+		if (equipmentMalfunction) {
+			isOpen = false;
+		}
+		else {
+			isOpen = status;
+		}
+	}
+
+	void recordAdmission(int count) {
+		if (count > 0) {
+			completedAdmissions += count;
+		}
+	}
+	
 };
 
 // Class to manage the theme park system
