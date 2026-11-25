@@ -129,7 +129,7 @@ public:
 		cout << "Visitor ID:  " << visitorID << endl;
 		cout << "Name:        " << visitorName << endl;
 		cout << "Age:         " << visitorAge << endl;
-		cout << "Height:      " << visitorHeight << endl;
+		cout << "Height:      " << visitorHeight << " cm" << endl;
 		cout << "Ticket Type: " << visitorTicketType << endl;
 	}
 
@@ -412,15 +412,47 @@ private:
 	// Private members for ThemePark
 	int choice;
 	Visitor visitors[MAX_VISITORS];
-	int visitorCount = 0;
-	int nextVisitorID = 1;
+	int visitorCount;
+	int nextVisitorID;
+	int totalDeniedRequests;
 	Weather currentWeather;
+
+	// Six ride objects
+	ThrillRide dragonCoaster{ "T01", "Dragon Coaster", 140, 12, 12, 4 };
+	ThrillRide skyDropTower{ "T02", "Sky Drop Tower", 130, 10, 8, 3 };
+	WaterRide splashMountain{ "W01", "Splash Mountain", 120, 8, 10, 5 };
+	WaterRide riverRapids{ "W02", "River Rapids", 110, 7, 8, 6 };
+	FamilyRide magicCarousel{ "F01", "Magic Carousel", 20, 3 };
+	FamilyRide adventureTrain{ "F02", "Advanture Train", 24, 5};
 public:
 
 	// Default constructor
 	ThemePark() {
 		choice = 0;
+		visitorCount = 0;
+		nextVisitorID = 1;
+		totalDeniedRequests = 0;
 		currentWeather = CLEAR;
+	}
+
+	int findVisitor(int id) {
+		for (int i = 0; i < visitorCount; i++) {
+			if (visitors[i].getId() == id) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	Ride& getRide(int number) {
+		switch (number) {
+		case 1: return dragonCoaster;
+		case 2: return skyDropTower;
+		case 3: return splashMountain;
+		case 4: return riverRapids;
+		case 5: return magicCarousel;
+		case 6: return adventureTrain;
+		}
 	}
 
 	void registerVisitor() {
@@ -456,6 +488,10 @@ public:
 	}
 
 	void displayRegisteredVisitors () {
+		if (visitorCount == 0) {
+			cout << "No Registered Visitor Found, Thnaks You!" << endl;
+			return;
+		}
 		int count = 0;
 		while (count < visitorCount) {
 			cout << "===================================" << endl;
@@ -463,8 +499,6 @@ public:
 			cout << "===================================" << endl;
 			cout << endl;
 		}
-		system("pause");
-		system("cls");
 	}
 
 	void updateWeatherConditions() {
@@ -526,6 +560,8 @@ public:
 				break;
 			case 2:
 				displayRegisteredVisitors(); // Display Registered Visitors
+				system("pause");
+				system("cls");
 				break;
 			case 3:
 				// View Theme Park Attractions
