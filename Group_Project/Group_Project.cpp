@@ -241,6 +241,50 @@ public:
 		return equipmentMalfunction;
 	}
 
+	void setEquipmentMalfunction(bool status) {
+		equipmentMalfunction = status;
+		if (equipmentMalfunction) {
+			isOpen = false;
+		}
+	}
+
+	bool isInQueue(int visitorID) const {
+		for (int i = 0;i < waitingCount; i++) {
+			if (queue[i] == visitorID) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	bool addToQueue(int visitorID) {
+		if (!isOpen || visitorID <= 0 || waitingCount >= MAX_QUEUE_SIZE || isInQueue(visitorID)) {
+			return false;
+		}
+		queue[waitingCount] = visitorID;
+		waitingCount++;
+		return true;
+	}
+
+	int processCycle() {
+		if (!isOpen || capacity <= 0 || waitingCount == 0) {
+			return 0;
+		}
+		int passengersToRide = waitingCount;
+		if (passengersToRide > capacity) {
+			passengersToRide = capacity;
+		}
+		for (int i = passengersToRide; i < waitingCount; i++) {
+			queue[i - passengersToRide] = queue[i];
+		}
+		waitingCount -= passengersToRide;
+		for (int i = waitingCount; i < MAX_QUEUE_SIZE; i++) {
+			queue[i] = 0;
+		}
+		recordAdmission(passengersToRide);
+		return passengersToRide;
+	}
+
 	// Display Ride Information
 	void displayRideInfo() const {
 		cout << "Ride ID              : " << rideID << endl;
@@ -372,8 +416,11 @@ private:
 	int nextVisitorID = 1;
 	Weather currentWeather;
 public:
+
+	// Default constructor
 	ThemePark() {
 		choice = 0;
+		currentWeather = CLEAR;
 	}
 
 	void registerVisitor() {
