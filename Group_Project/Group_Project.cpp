@@ -41,7 +41,7 @@ string getValidStringInput() {
 				cout << "\b \b"; // Move cursor back, print space, move cursor back again
 			}
 		}
-		else if (isalpha(ch) || ch == ' ') { // Printable character or space
+		else if (isalpha(ch) || ch == ' ' && !input.empty()) { // Printable character or space
 			input += ch;
 			cout << ch; // Echo the character to the console
 		}
@@ -77,7 +77,7 @@ double getDouble() {
 	char ch;
 	while (true) {
 		ch = _getch();
-		if (ch == '\r' && !input.empty()) { // Enter key
+		if (ch == '\r' && !input.empty() && input != ".") { // Enter key
 			cout << endl;
 			break;
 		}
@@ -132,19 +132,7 @@ public:
 		cout << "Height:      " << visitorHeight << endl;
 		cout << "Ticket Type: " << visitorTicketType << endl;
 	}
-	void setId(int id) {
-		visitorID = id;
-	}
-	void setAge(int age) {
-		visitorAge = age;
-		visitorTicketType = determineTicketType();
-	}
-	void setHeight(double height) {
-		visitorHeight = height;
-	}
-	void setName(string name) {
-		visitorName = name;
-	}
+
 	string  getName() const {
 		return visitorName;
 	}
@@ -364,9 +352,9 @@ public:
 		cout << "\t1. Enjoy your ride and remain seated." << endl;
 		cout << "\t2. Follow all ride operation instrustions. " << endl;
 	}
-
+  
 	bool checkFamilyEligibility(int age, double height) const {
-		return age >= 0 && abort > 0;
+		return age >= 0 && height > 0;
 	}
 		 
 	bool mustCloseForWeather(Weather weather) const {
@@ -382,6 +370,7 @@ private:
 	Visitor visitors[MAX_VISITORS];
 	int visitorCount = 0;
 	int nextVisitorID = 1;
+	Weather currentWeather;
 public:
 	ThemePark() {
 		choice = 0;
@@ -444,7 +433,7 @@ public:
 				cout << "Error. Please enter a number between 1 and 3: ";
 			}
 		} while (weatherChoice < 1 || weatherChoice > 3);
-		Weather currentWeather = static_cast<Weather>(weatherChoice);
+		currentWeather = static_cast<Weather>(weatherChoice);
 		cout << "Weather condition updated to: " << weatherName(currentWeather) << endl;
 		system("pause");
 		system("cls");
