@@ -1,5 +1,6 @@
 #include<iostream>
 #include<string>
+#include<iomanip>
 #include<conio.h>
 using namespace std;
 
@@ -356,6 +357,7 @@ public:
 	}
 };
 
+
 class WaterRide : public Ride {
 public:
 	WaterRide() : Ride() {
@@ -501,6 +503,102 @@ public:
 		}
 	}
 
+
+	void displayAttractions() {
+		cout << "\n";
+		cout << "========================================================================================================\n";
+		cout << "                                      THEME PARK ATTRACTIONS\n";
+		cout << "========================================================================================================\n";
+
+		cout << left
+			<< setw(8) << "ID"
+			<< setw(22) << "Ride Name"
+			<< setw(12) << "Category"
+			<< setw(10) << "Min Age"
+			<< setw(14) << "Min Height"
+			<< setw(10) << "Capacity"
+			<< setw(12) << "Duration"
+			<< "Status" << endl;
+
+		cout << "--------------------------------------------------------------------------------------------------------\n";
+
+		cout << setw(8) << dragonCoaster.getRideID()
+			<< setw(22) << dragonCoaster.getRideName()
+			<< setw(12) << "Thrill"
+			<< setw(10) << dragonCoaster.getMinAge()
+			<< setw(14) << dragonCoaster.getMinHeight()
+			<< setw(10) << dragonCoaster.getCapacity()
+			<< setw(12) << dragonCoaster.getCycleDuration()
+			<< (dragonCoaster.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+
+		cout << setw(8) << skyDropTower.getRideID()
+			<< setw(22) << skyDropTower.getRideName()
+			<< setw(12) << "Thrill"
+			<< setw(10) << skyDropTower.getMinAge()
+			<< setw(14) << skyDropTower.getMinHeight()
+			<< setw(10) << skyDropTower.getCapacity()
+			<< setw(12) << skyDropTower.getCycleDuration()
+			<< (skyDropTower.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+
+		cout << setw(8) << splashMountain.getRideID()
+			<< setw(22) << splashMountain.getRideName()
+			<< setw(12) << "Water"
+			<< setw(10) << splashMountain.getMinAge()
+			<< setw(14) << splashMountain.getMinHeight()
+			<< setw(10) << splashMountain.getCapacity()
+			<< setw(12) << splashMountain.getCycleDuration()
+			<< (splashMountain.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+
+		cout << setw(8) << riverRapids.getRideID()
+			<< setw(22) << riverRapids.getRideName()
+			<< setw(12) << "Water"
+			<< setw(10) << riverRapids.getMinAge()
+			<< setw(14) << riverRapids.getMinHeight()
+			<< setw(10) << riverRapids.getCapacity()
+			<< setw(12) << riverRapids.getCycleDuration()
+			<< (riverRapids.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+
+		cout << setw(8) << magicCarousel.getRideID()
+			<< setw(22) << magicCarousel.getRideName()
+			<< setw(12) << "Family"
+			<< setw(10) << magicCarousel.getMinAge()
+			<< setw(14) << magicCarousel.getMinHeight()
+			<< setw(10) << magicCarousel.getCapacity()
+			<< setw(12) << magicCarousel.getCycleDuration()
+			<< (magicCarousel.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+
+		cout << setw(8) << adventureTrain.getRideID()
+			<< setw(22) << adventureTrain.getRideName()
+			<< setw(12) << "Family"
+			<< setw(10) << adventureTrain.getMinAge()
+			<< setw(14) << adventureTrain.getMinHeight()
+			<< setw(10) << adventureTrain.getCapacity()
+			<< setw(12) << adventureTrain.getCycleDuration()
+			<< (adventureTrain.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+
+		cout << "========================================================================================================\n";
+	}
+
+	void checkVisitorEligibility() {
+		displayAttractions();
+		cout << endl << endl;
+		cout << "Check Visitor Ride Eligibility" << endl;
+		int visitorID, rideNumber;
+		cout << "Enter Visitor ID: ";
+		visitorID = getInterger();
+		int visitorIndex = findVisitor(visitorID);
+		if (visitorIndex == -1) {
+			cout << "Visitor not found." << endl;
+			return;
+		}
+		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
+		rideNumber = getInterger();
+		while (rideNumber < 1 || rideNumber > MAX_RIDES) {
+			cout << "Invalid ride number. Please enter a number between 1 and " << MAX_RIDES << ": ";
+			rideNumber = getInterger();
+		}
+	}
+
 	void updateWeatherConditions() {
 		int weatherChoice;
 		cout << "Select Weather Condition:" << endl;
@@ -565,9 +663,14 @@ public:
 				break;
 			case 3:
 				// View Theme Park Attractions
+				displayAttractions();
+				system("pause");
+				system("cls");
 				break;
 			case 4:
-				// Check Visitor Ride Eligibility
+				checkVisitorEligibility(); // Check Visitor Ride Eligibility
+				system("pause");
+				system("cls");
 				break;
 			case 5:
 				// Add Visitor to Ride Queue
