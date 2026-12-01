@@ -597,6 +597,22 @@ public:
 			cout << "Invalid ride number. Please enter a number between 1 and " << MAX_RIDES << ": ";
 			rideNumber = getInterger();
 		}
+
+		Ride& selectedRide = getRide(rideNumber);
+
+		if (!selectedRide.isRideOpen()) {
+			cout << "Access Denied: The selected ride is currently closed." << endl;
+			totalDeniedRequests++;
+			return;
+		}
+
+		if(selectedRide.checkEligibility(visitors[visitorIndex].getAge(), visitors[visitorIndex].getHeight())) {
+			cout << "Access Granted: Visitor is eligible for " << selectedRide.getRideName() << "." << endl;
+		}
+		else {
+			cout << "Access Denied: Visitor does not meet the ride requirements." << endl;
+			totalDeniedRequests++;	
+		}
 	}
 
 	void updateWeatherConditions() {
@@ -649,28 +665,31 @@ public:
 
 	}
 
+	void pauseCls() {
+		system("pause");
+		system("cls");
+	}
+
 	void run() {
 		while (true) {
 			displayMenu();
 			switch (choice) {
 			case 1:
 				registerVisitor(); // create this function in the visitor class
+				pauseCls();
 				break;
 			case 2:
 				displayRegisteredVisitors(); // Display Registered Visitors
-				system("pause");
-				system("cls");
+				pauseCls();
 				break;
 			case 3:
 				// View Theme Park Attractions
 				displayAttractions();
-				system("pause");
-				system("cls");
+				pauseCls();
 				break;
 			case 4:
 				checkVisitorEligibility(); // Check Visitor Ride Eligibility
-				system("pause");
-				system("cls");
+				pauseCls();
 				break;
 			case 5:
 				// Add Visitor to Ride Queue
