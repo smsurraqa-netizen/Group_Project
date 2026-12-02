@@ -814,6 +814,7 @@ public:
 		displayAttractions();
 		cout << endl;
 
+		// Prompt the user to enter the ride number for processing the ride cycle
 		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
 		rideNumber = getInterger();
 
@@ -824,16 +825,19 @@ public:
 
 		Ride& selectedRide = getRide(rideNumber);
 
+		// Check if the selected ride is open before processing the ride cycle
 		if (!selectedRide.isRideOpen()) {
 			cout << "Cannot process ride cycle: The selected ride is currently closed." << endl;
 			return;
 		}
 
+		// Check if there are any visitors in the queue for the selected ride before processing the ride cycle
 		if (selectedRide.getWaitingCount() == 0) {
 			cout << "No visitors in the queue for this ride." << endl;
 			return;
 		}
 
+		// Process the ride cycle and get the number of passengers processed
 		int passengersProcessed = selectedRide.processCycle();
 
 		cout << endl;
@@ -894,14 +898,19 @@ public:
 		cout << endl;
 	}
 
+	// Function to manage equipment malfunctions for rides in the theme park system
 	void manageEquipmentMalfunction() {
 		int rideNumber, option;
+
 		cout << "===========================================" << endl;
 		cout << "   REPORT OR RESOLVE EQUIPMENT MALFUNCTION" << endl;
 		cout << "===========================================" << endl;
+		
 		cout << endl;
 		displayAttractions();
 		cout << endl;
+		
+		// Prompt the user to enter the ride number for managing equipment malfunctions
 		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
 		rideNumber = getInterger();
 		while (rideNumber < 1 || rideNumber > MAX_RIDES) {
@@ -910,6 +919,7 @@ public:
 		}
 		Ride& selectedRide = getRide(rideNumber);
 
+		// Display options for reporting or resolving equipment malfunctions
 		cout << endl;
 		cout << "1. Report Equipment Malfunction" << endl;
 		cout << "2. Resolve Equipment Malfunction" << endl;
@@ -920,20 +930,31 @@ public:
 			option = getInterger();
 		}
 
+		// Handle the user's choice for reporting or resolving equipment malfunctions
 		if (option == 1) {
+
+			// Check if the equipment malfunction has already been reported for the selected ride
 			if (selectedRide.getEquipmentMalfunction()) {
 				cout << "Equipment malfunction already reported." << endl;
 				return;
 			}
+
+			// Report the equipment malfunction by setting the status to true
 			selectedRide.setEquipmentMalfunction(true);
 			cout << endl;
 			cout << "Equipment malfunction reported successfully!" << endl;
 		}
+
+		// Handle the case for resolving equipment malfunctions
 		else {
+
+			// Check if there is an equipment malfunction reported for the selected ride
 			if (!selectedRide.getEquipmentMalfunction()) {
 				cout << "No equipment malfunction reported for this ride." << endl;
 				return;
 			}
+
+			// Resolve the equipment malfunction by setting the status to false
 			selectedRide.setEquipmentMalfunction(false);
 			cout << endl;
 			cout << "Equipment malfunction resolved successfully!" << endl;
@@ -947,27 +968,31 @@ public:
 
 	}
 
+	// Function to display the queue information for all rides in the theme park system
 	void displayQueueInformation() {
-		int rideNumber;
 		cout << "===========================================" << endl;
 		cout << "         DISPLAY QUEUE INFORMATION" << endl;
 		cout << "===========================================" << endl;
 		
+		// Loop through all rides to display their queue information
 		for (int i = 1; i < MAX_RIDES;i++) {
-			Ride& selectedRide = getRide(i);
+			Ride& selectedRide = getRide(i); // Get a reference to the selected ride based on the ride number
 			
 			cout << endl;
 			cout << "-------------------------------------------" << endl;
 			cout << "Ride Name          : " << selectedRide.getRideName() << endl;
 			cout << "Ride ID            : " << selectedRide.getRideID() << endl;
 			cout << "Waiting Visitors   : " << selectedRide.getWaitingCount() << endl;
-			cout << "Ride Status        : " << (selectedRide.isRideOpen() ? "OPEN" : "CLOSED") << endl;
+			cout << "Ride Status        : " << (selectedRide.isRideOpen() ? "OPEN" : "CLOSED") << endl; // Display the operating status of the ride
+
+			// Check if there are any visitors waiting in the queue for the selected ride
 			if (selectedRide.getWaitingCount() == 0) {
 				cout << "No visitors are waiting for this ride." << endl;
 			}
 			else {
 				cout << endl;
 				cout << "visitors in Queue: " << endl << endl;
+				// Loop through the waiting visitors in the queue and display their information
 				for (int j = 0; j < selectedRide.getWaitingCount(); j++) {
 					int visitorID = selectedRide.getQueueVisitorID(j);
 					int visitorIndex = findVisitor(visitorID);
@@ -978,6 +1003,8 @@ public:
 					cout << "--------------------------------------------------" << endl;
 					cout << setw(10) << (j + 1)
 						<< setw(15) << visitorID;
+
+					// Find the index of the visitor in the visitors array based on the visitor ID
 					if (visitorIndex != -1)
 						cout << setw(25) << visitors[visitorIndex].getName();
 					else
@@ -988,7 +1015,7 @@ public:
 		}
 	}
 
-
+	// Function to generate a comprehensive park activity report, including visitor statistics and ride information
 	void generateParkActivityReport() {
 		int totalAdmissions = 0;
 		int totalWaiting = 0;
@@ -998,6 +1025,7 @@ public:
 		cout << "                    PARK ACTIVITY REPORT" << endl;
 		cout << "===============================================================" << endl;
 
+		// Display overall park statistics, including total registered visitors, denied requests, and current weather conditions
 		cout << endl;
 		cout << "Total Registered Visitors : " << visitorCount << endl;
 		cout << "Total Denied Requests     : " << totalDeniedRequests << endl;
@@ -1014,9 +1042,11 @@ public:
 
 		cout << "---------------------------------------------------------------" << endl;
 
+		// Loop through all rides to display their statistics and calculate total admissions and waiting visitors
 		for (int i = 1; i <= MAX_RIDES; i++) {
 			Ride& selectedRide = getRide(i);
 
+			// Display ride statistics in a formatted manner using setw for alignment
 			cout << left
 				<< setw(22) << selectedRide.getRideName()
 				<< setw(12) << selectedRide.getWaitingCount()
@@ -1027,6 +1057,7 @@ public:
 			totalAdmissions += selectedRide.getCompletedAdmissions();
 			totalWaiting += selectedRide.getWaitingCount();
 
+			// Update the highest admissions count if the current ride has more completed admissions than the previous highest
 			if (selectedRide.getCompletedAdmissions() > highestAdmissions) {
 				highestAdmissions = selectedRide.getCompletedAdmissions();
 			}
@@ -1034,6 +1065,7 @@ public:
 
 		cout << "---------------------------------------------------------------" << endl;
 
+		// Display the total completed admissions and total waiting visitors across all rides
 		cout << endl;
 		cout << "Total Completed Admissions : " << totalAdmissions << endl;
 		cout << "Total Waiting Visitors     : " << totalWaiting << endl;
@@ -1041,6 +1073,7 @@ public:
 		cout << endl;
 		cout << "Most Popular Ride(s):" << endl;
 
+		// Check if there are any completed admissions; if not, display a message indicating that there are no completed admissions yet
 		if (highestAdmissions == 0) {
 			cout << "No completed admissions yet." << endl;
 		}
@@ -1081,6 +1114,7 @@ public:
 
 		cout << "Enter your choice (1-11): ";
 
+		// Get the user's choice and validate it to ensure it's between 1 and 11
 		do {
 			choice = getInterger();
 			if (choice < 1 || choice > 11) {
