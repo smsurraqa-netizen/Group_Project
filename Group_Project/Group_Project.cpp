@@ -801,6 +801,7 @@ public:
 	}
 
 	void pauseCls() {
+		cout << endl << endl;
 		system("pause");
 		system("cls");
 	}
@@ -836,6 +837,7 @@ public:
 				break;
 			case 7:
 				updateWeatherConditions(); // Update Weather Conditions
+				pauseCls();
 				break;
 			case 8:
 				// Report or Resolve Equipment Malfunction
@@ -848,6 +850,7 @@ public:
 				break;
 			case 11:
 				cout << "Exiting the system. Goodbye!" << endl;
+				pauseCls();
 				return; // Exit the loop and terminate the program
 			default:
 				cout << "Invalid choice. Please try again." << endl;
