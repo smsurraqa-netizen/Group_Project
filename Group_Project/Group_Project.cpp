@@ -632,9 +632,9 @@ public:
 			return;
 		}
 
-		cout << endl << endl;
+		cout << endl;
 		displayAttractions();
-		cout << endl << endl;
+		cout << endl;
 
 		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
 		rideNumber = getInterger();
@@ -678,12 +678,68 @@ public:
 			cout << "Visitor Name           : " << visitors[visitorIndex].getName() << endl;
 			cout << "Ride Name              : " << selectedRide.getRideName() << endl;
 			cout << "Estimated Waiting Time : " << estimatedWaitingTime << " minutes" << endl;
-			cout << "Total waiting visitors : " << selectedRide.getWaitingCount() << endl << endl;
+			cout << "Total Waiting Visitors : " << selectedRide.getWaitingCount() << endl << endl;
 		}
+	}
+
+	void processRideCycle() {
+		int rideNumber;
+		
+		cout << "===========================================" << endl;
+		cout << "          PROCESS A RIDE CYCLE" << endl;
+		cout << "===========================================" << endl;
+
+		cout << endl;
+		displayAttractions();
+		cout << endl;
+
+		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
+		rideNumber = getInterger();
+
+		while (rideNumber < 1 || rideNumber > MAX_RIDES) {
+			cout << "Invalid ride number. Please enter a number between 1 and " << MAX_RIDES << ": ";
+			rideNumber = getInterger();
+		}
+
+		Ride& selectedRide = getRide(rideNumber);
+
+		if (!selectedRide.isRideOpen()) {
+			cout << "Cannot process ride cycle: The selected ride is currently closed." << endl;
+			return;
+		}
+
+		if (selectedRide.getWaitingCount() == 0) {
+			cout << "No visitors in the queue for this ride." << endl;
+			return;
+		}
+
+		int passengersProcessed = selectedRide.processCycle();
+
+		cout << endl;
+		cout << "Ride Cycle Completed Successfully!" << endl;
+		cout << "Ride Name                  : " << selectedRide.getRideName() << endl;
+		cout << "Passenger Completed Ride   : " << passengersProcessed << endl;
+		cout << "Remaining Waiting Visitors : " << selectedRide.getWaitingCount() << endl;
+		cout << "Total Completed Admissions : " << selectedRide.getCompletedAdmissions() << endl;
+		cout << endl;
+	}
+
+	void updateRideStatus() {
+		dragonCoaster.updateOperatingStatus(!dragonCoaster.mustCloseForWeather(currentWeather));
+		skyDropTower.updateOperatingStatus(!skyDropTower.mustCloseForWeather(currentWeather));
+		splashMountain.updateOperatingStatus(!splashMountain.mustCloseForWeather(currentWeather));
+		riverRapids.updateOperatingStatus(!riverRapids.mustCloseForWeather(currentWeather));
+		magicCarousel.updateOperatingStatus(!magicCarousel.mustCloseForWeather(currentWeather));
+		adventureTrain.updateOperatingStatus(!adventureTrain.mustCloseForWeather(currentWeather));
 	}
 
 	void updateWeatherConditions() {
 		int weatherChoice;
+
+		cout << "===========================================" << endl;
+		cout << "         UPDATE WEATHER CONDITIONS" << endl;
+		cout << "===========================================" << endl;
+
 		cout << "Select Weather Condition:" << endl;
 		cout << "1. Clear" << endl;
 		cout << "2. Rain" << endl;
@@ -692,13 +748,25 @@ public:
 		do {
 			weatherChoice = getInterger();
 			if (weatherChoice < 1 || weatherChoice > 3) {
-				cout << "Error. Please enter a number between 1 and 3: ";
+				cout << "Invalid choice. Enter between 1-3: ";
 			}
 		} while (weatherChoice < 1 || weatherChoice > 3);
 		currentWeather = static_cast<Weather>(weatherChoice);
+		
+		updateRideStatus();
+
+		cout << endl;
 		cout << "Weather condition updated to: " << weatherName(currentWeather) << endl;
-		system("pause");
-		system("cls");
+
+		if (currentWeather == THUNDERSTORM) {
+			cout << "Wearing: All rides are CLOSED!" << endl;
+		}
+		else {
+			cout << "Rides without equipment problems can operate." << endl;
+	
+		}
+
+		cout << endl;
 	}
 	
 	// this function displays the main menu of the Theme Park Management System
@@ -763,7 +831,8 @@ public:
 				pauseCls();
 				break;
 			case 6:
-				// Process a Ride Cycle
+				processRideCycle(); // Process a Ride Cycle
+				pauseCls();
 				break;
 			case 7:
 				updateWeatherConditions(); // Update Weather Conditions
