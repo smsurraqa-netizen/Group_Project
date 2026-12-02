@@ -425,7 +425,7 @@ private:
 	WaterRide splashMountain{ "W01", "Splash Mountain", 120, 8, 10, 5 };
 	WaterRide riverRapids{ "W02", "River Rapids", 110, 7, 8, 6 };
 	FamilyRide magicCarousel{ "F01", "Magic Carousel", 20, 3 };
-	FamilyRide adventureTrain{ "F02", "Advanture Train", 24, 5};
+	FamilyRide adventureTrain{ "F02", "Advanture Train", 24, 5 };
 public:
 
 	// Default constructor
@@ -489,7 +489,7 @@ public:
 		nextVisitorID++;
 	}
 
-	void displayRegisteredVisitors () {
+	void displayRegisteredVisitors() {
 		if (visitorCount == 0) {
 			cout << "No Registered Visitor Found, Thnaks You!" << endl;
 			return;
@@ -606,12 +606,79 @@ public:
 			return;
 		}
 
-		if(selectedRide.checkEligibility(visitors[visitorIndex].getAge(), visitors[visitorIndex].getHeight())) {
+		if (selectedRide.checkEligibility(visitors[visitorIndex].getAge(), visitors[visitorIndex].getHeight())) {
 			cout << "Access Granted: Visitor is eligible for " << selectedRide.getRideName() << "." << endl;
 		}
 		else {
 			cout << "Access Denied: Visitor does not meet the ride requirements." << endl;
-			totalDeniedRequests++;	
+			totalDeniedRequests++;
+		}
+	}
+
+	void addVisitorToRideQueue() {
+		int visitorID, rideNumber;
+
+		cout << "===========================================" << endl;
+		cout << "         ADD VISITOR TO RIDE QUEUE" << endl;
+		cout << "===========================================" << endl;
+
+		cout << "Enter Visitor ID: ";
+		visitorID = getInterger();
+
+		int visitorIndex = findVisitor(visitorID);
+		if (visitorIndex == -1) {
+			cout << "Visitor not found." << endl;
+			totalDeniedRequests++;
+			return;
+		}
+
+		cout << endl << endl;
+		displayAttractions();
+		cout << endl << endl;
+
+		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
+		rideNumber = getInterger();
+
+		while (rideNumber < 1 || rideNumber > MAX_RIDES) {
+			cout << "Invalid ride number. Please enter a number between 1 and " << MAX_RIDES << ": ";
+			rideNumber = getInterger();
+		}
+
+		Ride& selectedRide = getRide(rideNumber);
+
+		if (!selectedRide.isRideOpen()) {
+			cout << "Access Denied: The selected ride is currently closed." << endl;
+			totalDeniedRequests++;
+			return;
+		}
+
+		if (!selectedRide.checkEligibility(visitors[visitorIndex].getAge(), visitors[visitorIndex].getHeight())) {
+			cout << "Access Denied: Visitor does not meet the ride requirements." << endl;
+			totalDeniedRequests++;
+			return;
+		}
+
+		if (selectedRide.isInQueue(visitorID)) {
+			cout << "Visitor is already in the queue for this ride." << endl;
+			totalDeniedRequests++;
+			return;
+		}
+
+		if (selectedRide.getWaitingCount() >= MAX_QUEUE_SIZE) {
+			cout << "Access Denied: The queue for this ride is full." << endl;
+			totalDeniedRequests++;
+			return;
+		}
+
+		int estimatedWaitingTime = (selectedRide.getWaitingCount() / selectedRide.getCapacity()) * selectedRide.getCycleDuration();
+
+		if (selectedRide.addToQueue(visitorID)) {
+			cout << endl;
+			cout << "Visitor added to queue successfully!" << endl << endl;
+			cout << "Visitor Name           : " << visitors[visitorIndex].getName() << endl;
+			cout << "Ride Name              : " << selectedRide.getRideName() << endl;
+			cout << "Estimated Waiting Time : " << estimatedWaitingTime << " minutes" << endl;
+			cout << "Total waiting visitors : " << selectedRide.getWaitingCount() << endl << endl;
 		}
 	}
 
@@ -692,7 +759,8 @@ public:
 				pauseCls();
 				break;
 			case 5:
-				// Add Visitor to Ride Queue
+				addVisitorToRideQueue(); // Add Visitor to Ride Queue
+				pauseCls();
 				break;
 			case 6:
 				// Process a Ride Cycle
