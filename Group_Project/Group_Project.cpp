@@ -1,9 +1,10 @@
-/* Park Management System 
+/* Park Management System
 This is a simple park management system that allows users to manage visitors and rides. */
 #include<iostream>
 #include<string>
 #include<iomanip>
 #include<conio.h>
+
 using namespace std;
 
 // Constants Visitor and Ride Limits
@@ -18,18 +19,17 @@ enum Weather {
 	THUNDERSTORM = 3
 };
 
-
 // Function to convert Weather enum to string
 string weatherName(Weather weather) {
-	switch(weather) {
-		case CLEAR:
-			return "Clear";
-		case RAIN:
-			return "Rain";
-		case THUNDERSTORM:
-			return "Thunderstorm";
-		default:
-			return "Unknown";
+	switch (weather) {
+	case CLEAR:
+		return "Clear";
+	case RAIN:
+		return "Rain";
+	case THUNDERSTORM:
+		return "Thunderstorm";
+	default:
+		return "Unknown";
 	}
 }
 
@@ -80,7 +80,13 @@ int getInterger() {
 			cout << ch; // Echo the character to the console
 		}
 	}
-	return stoi(input);
+	try {
+		return stoi(input);
+	}
+	catch (const out_of_range&) {
+		cout << "Number is too large. Please try again: ";
+		return getInterger();
+	}
 }
 
 // Function to get valid double input from the user also handles decimal points
@@ -130,7 +136,7 @@ public:
 		visitorName = name;
 		visitorTicketType = determineTicketType();
 	}
-	
+
 	// Getter Functions
 	// 
 	// Function to check if the visitor information is valid according to Age and Height limits
@@ -140,7 +146,7 @@ public:
 
 	// Function to determine the ticket type based on the visitor's age
 	string determineTicketType() const {
-		if (visitorAge < 13) 
+		if (visitorAge < 13)
 			return "Child";
 		if (visitorAge < 18)
 			return "Teen";
@@ -396,7 +402,7 @@ public:
 			completedAdmissions += count; // update the completed admissions count after a successful ride cycle
 		}
 	}
-	
+
 };
 
 
@@ -477,12 +483,12 @@ public:
 		cout << "\t1. Enjoy your ride and remain seated." << endl;
 		cout << "\t2. Follow all ride operation instrustions. " << endl;
 	}
-	
+
 	// Function to check if a visitor meets the eligibility criteria for family rides
 	bool checkFamilyEligibility(int age, double height) const {
 		return age >= 0 && height > 0;
 	}
-	
+
 	// Function to determine if the ride must close due to weather conditions
 	bool mustCloseForWeather(Weather weather) const {
 		return weather == THUNDERSTORM;
@@ -570,7 +576,7 @@ public:
 		}
 
 		// Add the new visitor to the visitors array and increment the visitor count
-		visitors[visitorCount++] = newVisitor; 
+		visitors[visitorCount++] = newVisitor;
 
 		// Display a success message with the assigned visitor ID
 		cout << "Visitor registered successfully." << endl;
@@ -683,7 +689,7 @@ public:
 		cout << endl << endl;
 
 		cout << "Check Visitor Ride Eligibility" << endl;
-		
+
 		// Prompt the user to enter the visitor ID and ride number for eligibility check
 		int visitorID, rideNumber;
 		cout << "Enter Visitor ID: ";
@@ -805,7 +811,7 @@ public:
 	// Function to process a ride cycle for a specific ride
 	void processRideCycle() {
 		int rideNumber;
-		
+
 		cout << "===========================================" << endl;
 		cout << "          PROCESS A RIDE CYCLE" << endl;
 		cout << "===========================================" << endl;
@@ -880,7 +886,7 @@ public:
 			}
 		} while (weatherChoice < 1 || weatherChoice > 3);
 		currentWeather = static_cast<Weather>(weatherChoice); // Update the current weather based on the user's choice
-		
+
 		updateRideStatus(); // Update the operating status of all rides based on the new weather conditions
 
 		cout << endl;
@@ -892,7 +898,7 @@ public:
 		}
 		else {
 			cout << "Rides without equipment problems can operate." << endl;
-	
+
 		}
 
 		cout << endl;
@@ -905,11 +911,11 @@ public:
 		cout << "===========================================" << endl;
 		cout << "   REPORT OR RESOLVE EQUIPMENT MALFUNCTION" << endl;
 		cout << "===========================================" << endl;
-		
+
 		cout << endl;
 		displayAttractions();
 		cout << endl;
-		
+
 		// Prompt the user to enter the ride number for managing equipment malfunctions
 		cout << "Enter Ride Number (1-" << MAX_RIDES << "): ";
 		rideNumber = getInterger();
@@ -973,45 +979,56 @@ public:
 		cout << "===========================================" << endl;
 		cout << "         DISPLAY QUEUE INFORMATION" << endl;
 		cout << "===========================================" << endl;
-		
+
 		// Loop through all rides to display their queue information
-		for (int i = 1; i < MAX_RIDES;i++) {
+		for (int i = 1; i <= MAX_RIDES;i++) {
 			Ride& selectedRide = getRide(i); // Get a reference to the selected ride based on the ride number
-			
+
 			cout << endl;
 			cout << "-------------------------------------------" << endl;
 			cout << "Ride Name          : " << selectedRide.getRideName() << endl;
 			cout << "Ride ID            : " << selectedRide.getRideID() << endl;
 			cout << "Waiting Visitors   : " << selectedRide.getWaitingCount() << endl;
-			cout << "Ride Status        : " << (selectedRide.isRideOpen() ? "OPEN" : "CLOSED") << endl; // Display the operating status of the ride
+			cout << "Ride Status        : " << (selectedRide.isRideOpen() ? "OPEN" : "CLOSED") << endl; // Display= the operating status of the ride
 
 			// Check if there are any visitors waiting in the queue for the selected ride
 			if (selectedRide.getWaitingCount() == 0) {
 				cout << "No visitors are waiting for this ride." << endl;
 			}
+
+			// If there are visitors waiting in the queue, display their information in a formatted manner
 			else {
 				cout << endl;
-				cout << "visitors in Queue: " << endl << endl;
-				// Loop through the waiting visitors in the queue and display their information
+				cout << "Visitors in Queue:" << endl << endl;
+
+				cout << left
+					<< setw(10) << "Position"
+					<< setw(15) << "Visitor ID"
+					<< setw(25) << "Visitor Name" << endl;
+
+				cout << "--------------------------------------------------" << endl;
+
+				// Display all visitors waiting in the queue
 				for (int j = 0; j < selectedRide.getWaitingCount(); j++) {
 					int visitorID = selectedRide.getQueueVisitorID(j);
 					int visitorIndex = findVisitor(visitorID);
-					cout << left;
-					cout << setw(10) << "Position: "
-						<< setw(15) << "Visitor ID: "
-						<< setw(25) << "Visitor Nmae: " << endl;
-					cout << "--------------------------------------------------" << endl;
-					cout << setw(10) << (j + 1)
+
+					cout << left
+						<< setw(10) << (j + 1)
 						<< setw(15) << visitorID;
 
-					// Find the index of the visitor in the visitors array based on the visitor ID
-					if (visitorIndex != -1)
+					// Check if the visitor index is valid before displaying the visitor name
+					if (visitorIndex != -1) {
 						cout << setw(25) << visitors[visitorIndex].getName();
-					else
+					}
+					else {
 						cout << setw(25) << "Unknown";
+					}
+
 					cout << endl;
 				}
 			}
+
 		}
 	}
 
@@ -1093,7 +1110,7 @@ public:
 		cout << "===============================================================" << endl;
 	}
 
-	
+
 	// this function displays the main menu of the Theme Park Management System
 	void displayMenu() {
 		cout << "===========================================" << endl;
@@ -1118,7 +1135,7 @@ public:
 		do {
 			choice = getInterger();
 			if (choice < 1 || choice > 11) {
-				cout << "Error. Please enter a number between 1 and 11: ";
+				cout << "Error! Please enter a number between 1 and 11: ";
 			}
 		} while (choice < 1 || choice > 11);
 
@@ -1189,9 +1206,9 @@ public:
 			}
 
 		}
-		
+
 	}
-	
+
 };
 
 // Main function to run the Theme Park Management System
