@@ -394,6 +394,9 @@ public:
 		}
 	}
 
+	virtual void displaySafetyMessage() const {
+		cout << "Safety Instructions for " << rideName << ":" << endl;
+	}
 
 	// Function to check if the ride is open
 	bool isRideOpen() const {
@@ -451,7 +454,7 @@ public:
 	}
 
 	// Function to display safety message specific to thrill rides
-	void displaySafetyMessage() const {
+	void displaySafetyMessage() const override {
 		cout << "Thrill Ride Safety:" << endl;
 		cout << "\t1. Make sure your safety restraints are secured." << endl;
 		cout << "\t2. Follow all ride operation instructions. " << endl;
@@ -479,7 +482,7 @@ public:
 	}
 
 	// Function to display safety message specific to water rides
-	void displaySafetyMessage() const {
+	void displaySafetyMessage() const override {
 		cout << "Water Ride Safety:" << endl;
 		cout << "\t1. Remain seated during the ride." << endl;
 		cout << "\t2. Follow all ride operation instructions. " << endl;
@@ -508,7 +511,7 @@ public:
 	}
 
 	// Function to display safety message specific to family rides
-	void displaySafetyMessage() const {
+	void displaySafetyMessage() const override {
 		cout << "Family Ride Safety:" << endl;
 		cout << "\t1. Enjoy your ride and remain seated." << endl;
 		cout << "\t2. Follow all ride operation instructions. " << endl;
@@ -711,44 +714,6 @@ public:
 		cout << "========================================================================================================\n";
 	}
 
-	// Function to display safety messages for a specific ride based on the ride number
-	void displaySafetyMessages(int rideNum) {
-
-		// Display the header for the safety messages section
-		cout << endl << endl;
-		cout << "==========================================================" << endl;
-		cout << "                    SAFETY MESSAGES" << endl;
-		cout << "==========================================================" << endl;
-		
-		// Use a switch statement to display the appropriate safety message based on the ride number
-		switch (rideNum) {
-			case 1:
-				skyDropTower.displaySafetyMessage();
-				break;
-			case 2:
-				dragonCoaster.displaySafetyMessage();
-				break;
-			case 3:
-				splashMountain.displaySafetyMessage();
-				break;
-			case 4:
-				riverRapids.displaySafetyMessage();
-				break;
-			case 5:
-				magicCarousel.displaySafetyMessage();
-				break;
-			case 6:
-				adventureTrain.displaySafetyMessage();
-				break;
-			default:
-				cout << "Invalid ride number. No safety messages available." << endl;
-				break;
-
-		}
-		cout << "==========================================================" << endl;
-		cout << endl << endl;
-	}
-
 	// Function to check if a visitor is eligible for a specific ride based on age and height
 	void checkVisitorEligibility() {
 
@@ -791,7 +756,14 @@ public:
 		// Check if the visitor meets the eligibility criteria for the selected ride
 		if (selectedRide.checkEligibility(visitors[visitorIndex].getAge(), visitors[visitorIndex].getHeight())) {
 			cout << "Access Granted: Visitor is eligible for " << selectedRide.getRideName() << "." << endl;
-			displaySafetyMessages(rideNumber);
+			// Display the safety messages for the selected ride
+			cout << endl << endl;
+			cout << "==========================================================" << endl;
+			cout << "                    SAFETY MESSAGES" << endl;
+			cout << "==========================================================" << endl;
+			selectedRide.displaySafetyMessage();
+			cout << "==========================================================" << endl;
+			cout << endl << endl;
 		}
 		else {
 			cout << "Access Denied: Visitor does not meet the ride requirements." << endl;
@@ -1283,12 +1255,13 @@ public:
 // Main function to run the Theme Park Management System
 int main()
 {
+	// Display a welcome message to the user
 	welcomeMessage();
 	system("pause");
 	system("cls");
+
+	// Create an instance of the ThemePark class and run the system
 	ThemePark park;
-	park.displaySafetyMessages(2);
-	return 0;
-	park.run();
+	park.run(); // Run the theme park management system
 	return 0;
 }
