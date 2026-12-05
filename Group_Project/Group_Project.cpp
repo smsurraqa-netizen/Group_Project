@@ -19,6 +19,26 @@ enum Weather {
 	THUNDERSTORM = 3
 };
 
+
+void welcomeMessage() {
+	cout << endl << endl << endl << endl << endl << endl << endl << endl << endl << endl;
+	cout << "\t\t\t=======================================================================" << endl;
+	cout << "                                                                       " << endl;
+	cout << "\t\t\t\t  W     W  EEEEE  L       CCCCC  OOOOO  M     M  EEEEE                 " << endl;
+	cout << "\t\t\t\t  W     W  E      L      C      O     O MM   MM  E                     " << endl;
+	cout << "\t\t\t\t  W  W  W  EEEE   L      C      O     O M M M M  EEEE                  " << endl;
+	cout << "\t\t\t\t  W W W W  E      L      C      O     O M  M  M  E                     " << endl;
+	cout << "\t\t\t\t   W   W   EEEEE  LLLLL   CCCCC  OOOOO  M     M  EEEEE                 " << endl;
+	cout << "                                                                       " << endl << endl << endl;
+	cout << "\t\t\t\t                TO ADVENTUREWORLD THEME PARK                        " << endl;
+	cout << "                                                                       " << endl;
+	cout << "\t\t\t\t                 MANAGEMENT & SAFETY SYSTEM                          " << endl;
+	cout << "                                                                       " << endl;
+	cout << "\t\t\t=======================================================================" << endl;
+	cout << endl << endl << endl;
+}
+
+
 // Function to convert Weather enum to string
 string weatherName(Weather weather) {
 	switch (weather) {
@@ -80,9 +100,11 @@ int getInterger() {
 			cout << ch; // Echo the character to the console
 		}
 	}
+	// Convert the input string to an integer
 	try {
 		return stoi(input);
 	}
+	// Handle the case where the input is too large to convert to an integer
 	catch (const out_of_range&) {
 		cout << "Number is too large. Please try again: ";
 		return getInterger();
@@ -110,7 +132,15 @@ double getDouble() {
 			cout << ch; // Echo the character to the console
 		}
 	}
-	return stod(input);
+
+	// Convert the input string to a double and handle out_of_range exception
+	try {
+		return stod(input); // Convert the input string to a double
+	}
+	catch (const out_of_range&) { // Handle the case where the input is too large to convert to a double
+		cout << "Number is too large. Please try again: ";
+		return getDouble();
+	}
 }
 
 // Visitor Class
@@ -424,7 +454,7 @@ public:
 	void displaySafetyMessage() const {
 		cout << "Thrill Ride Safety:" << endl;
 		cout << "\t1. Make sure your safety restraints are secured." << endl;
-		cout << "\t2. Follow all ride operation instrustions. " << endl;
+		cout << "\t2. Follow all ride operation instructions. " << endl;
 	}
 
 	// Function to determine if the ride must close due to weather conditions
@@ -449,10 +479,10 @@ public:
 	}
 
 	// Function to display safety message specific to water rides
-	void displaySafetyMesage() const {
+	void displaySafetyMessage() const {
 		cout << "Water Ride Safety:" << endl;
 		cout << "\t1. Remain seated during the ride." << endl;
-		cout << "\t2. Follow all ride operation instrustions. " << endl;
+		cout << "\t2. Follow all ride operation instructions. " << endl;
 	}
 
 	// 
@@ -478,10 +508,10 @@ public:
 	}
 
 	// Function to display safety message specific to family rides
-	void displaySafetyMesage() const {
+	void displaySafetyMessage() const {
 		cout << "Family Ride Safety:" << endl;
 		cout << "\t1. Enjoy your ride and remain seated." << endl;
-		cout << "\t2. Follow all ride operation instrustions. " << endl;
+		cout << "\t2. Follow all ride operation instructions. " << endl;
 	}
 
 	// Function to check if a visitor meets the eligibility criteria for family rides
@@ -512,7 +542,7 @@ private:
 	WaterRide splashMountain{ "W01", "Splash Mountain", 120, 8, 10, 5 };
 	WaterRide riverRapids{ "W02", "River Rapids", 110, 7, 8, 6 };
 	FamilyRide magicCarousel{ "F01", "Magic Carousel", 20, 3 };
-	FamilyRide adventureTrain{ "F02", "Advanture Train", 24, 5 };
+	FamilyRide adventureTrain{ "F02", "Adventure Train", 24, 5 };
 public:
 
 	// Default constructor
@@ -587,7 +617,7 @@ public:
 	// Function to display all registered visitors in the theme park system
 	void displayRegisteredVisitors() {
 		if (visitorCount == 0) { // Check if there are any registered visitors
-			cout << "No Registered Visitor Found, Thnaks You!" << endl;
+			cout << "No Registered Visitor Found, Thnak You!" << endl;
 			return;
 		}
 
@@ -681,6 +711,44 @@ public:
 		cout << "========================================================================================================\n";
 	}
 
+	// Function to display safety messages for a specific ride based on the ride number
+	void displaySafetyMessages(int rideNum) {
+
+		// Display the header for the safety messages section
+		cout << endl << endl;
+		cout << "==========================================================" << endl;
+		cout << "                    SAFETY MESSAGES" << endl;
+		cout << "==========================================================" << endl;
+		
+		// Use a switch statement to display the appropriate safety message based on the ride number
+		switch (rideNum) {
+			case 1:
+				skyDropTower.displaySafetyMessage();
+				break;
+			case 2:
+				dragonCoaster.displaySafetyMessage();
+				break;
+			case 3:
+				splashMountain.displaySafetyMessage();
+				break;
+			case 4:
+				riverRapids.displaySafetyMessage();
+				break;
+			case 5:
+				magicCarousel.displaySafetyMessage();
+				break;
+			case 6:
+				adventureTrain.displaySafetyMessage();
+				break;
+			default:
+				cout << "Invalid ride number. No safety messages available." << endl;
+				break;
+
+		}
+		cout << "==========================================================" << endl;
+		cout << endl << endl;
+	}
+
 	// Function to check if a visitor is eligible for a specific ride based on age and height
 	void checkVisitorEligibility() {
 
@@ -723,6 +791,7 @@ public:
 		// Check if the visitor meets the eligibility criteria for the selected ride
 		if (selectedRide.checkEligibility(visitors[visitorIndex].getAge(), visitors[visitorIndex].getHeight())) {
 			cout << "Access Granted: Visitor is eligible for " << selectedRide.getRideName() << "." << endl;
+			displaySafetyMessages(rideNumber);
 		}
 		else {
 			cout << "Access Denied: Visitor does not meet the ride requirements." << endl;
@@ -894,7 +963,7 @@ public:
 
 		// Display the impact of the current weather on ride operations
 		if (currentWeather == THUNDERSTORM) {
-			cout << "Wearing: All rides are CLOSED!" << endl;
+			cout << "WARNING: All rides are CLOSED!" << endl;
 		}
 		else {
 			cout << "Rides without equipment problems can operate." << endl;
@@ -1214,7 +1283,12 @@ public:
 // Main function to run the Theme Park Management System
 int main()
 {
+	welcomeMessage();
+	system("pause");
+	system("cls");
 	ThemePark park;
+	park.displaySafetyMessages(2);
+	return 0;
 	park.run();
 	return 0;
 }
